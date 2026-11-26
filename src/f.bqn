@@ -1,7 +1,6 @@
 # Format an array to a string including newlines
 {
   ⟨Type,Decomp,FF,FN⟩←𝕩
-  ReprAtom ← <⟜@◶⟨@⊸≠◶⟨"@","'"⊸(∾∾⊣)⟩,FN⟩
 
   # Vertical padding for arrays of rank greater than 2
   PadCount ← {
@@ -71,21 +70,23 @@
     } 𝕩
   }
 
+  # Escape quotes in strings (rank 1) and substitute control chars
+  # with control pictures for other ranks.
+  CSub ← { 𝕩 + (𝕩(=×'␡'-⊢)@+127) + ('␀'-@)×𝕩<@+32 }
+
   FmtCharArr ← {
     r ← =𝕩 ⋄ 𝕩 ↩ ><¨0↓𝕩  # Ensure rank>0 and ' ' for fill
     k ← ∞⍟(0⊸=) -≠ c ← ¯1↓≢𝕩
     q ← "'"""⊑˜0<r
-    # Escape quotes in strings (rank 1) and substitute control chars
-    # with control pictures for other ranks.
-    CSub ← { 𝕩 + (𝕩(=×'␡'-⊢)@+127) + ('␀'-@)×𝕩<@+32 }
-    𝕩 ↩ (1≠r)◶⟨(1+q=⊢)⊸/,Csub⟩ 𝕩
+    𝕩 ↩ (1+q=⊢)⊸/⍟(1=r) Csub 𝕩
     (r Enframe 1 PadH PadV)⍟(1≠r) ≍ (q⌾⊑c⥊(¯1⊑1∾c)↑'·') ∾⎉k 𝕩 ∾⎉k c-⊸↑q
   }
 
   FmtArr ← (0<≠)◶⟨2,∧´2=Type¨⟩∘⥊∘⊢◶FmtNonEmpty‿FmtCharArr‿FmtEmpty
 
   # Format data type
-  FmtDat ← (0=Type∘⊢)◶⟨≍ ReprAtom∘⊢, FmtArr⟩
+  _reprChar ← { @⊸≠◶⟨"@", "'"(∾∾⊣)𝔽⟩ }
+  FmtDat ← (2⌊Type∘⊢)◶⟨FmtArr, ≍ FN∘⊢, ≍ CSub _reprChar⟩
 
   # Word-forming characters need to be separated by spaces
   IsWordChar ← ∊⟜(∧"¯π∞_") ∨ (⥊∧"0AaÀàØø"+0≍˘10∾2/26‿23‿7)⊸(2|⍋)
@@ -124,13 +125,12 @@
   RR ← {Repr𝕩}
   ReprList ← (0<≠)◶⟨"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
     '"' (⊣∾((1+=)/⊢)∾⊣) ⊢
-    (1<≠)◶⟨"⟨"∾"⟩"«∾,1↓∾⟩("‿"∾ReprAtom)¨
+    (1<≠)◶⟨"⟨"∾"⟩"«∾,1↓∾⟩("‿"∾RR)¨
     "⟨"∾"⟩"«·∾(","∾RR)¨
   ⟩⟩
   ReprArr ← (2⌊=)◶⟨Paren"<"∾RR∘⊑,ReprList,Paren≢∾⟜"⥊"⊸∾○ReprList⥊⟩
-  ReprDat ← (0=Type)◶⟨ReprAtom,ReprArr⟩
   ReprOp ← 1⊑ RR _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
-  Repr ← Type (3≤⊣)◶⟨ReprDat⊢,ReprOp⟩ ⊢
+  Repr ← Type (3⌊⊣)◶⟨ReprArr⊢, FN⊢, ⊢_reprChar, ReprOp⟩ ⊢
 
   # Convert Fmt from matrix to string
   ⟨¯1↓·⥊ ∾⟜(@+10)˘∘FmtW, Repr⟩
