@@ -70,8 +70,7 @@
     } 𝕩
   }
 
-  # Escape quotes in strings (rank 1) and substitute control chars
-  # with control pictures for other ranks.
+  # Substitute control characters with control pictures
   Ctrl ← (@+32)⊸> ⋄ del ← @+127
   CSub ← ⊢ + (('␡'-del)×del⊸=) + ('␀'-@)×Ctrl
 
@@ -79,7 +78,7 @@
     r ← =𝕩 ⋄ 𝕩 ↩ ><¨0↓𝕩  # Ensure rank>0 and ' ' for fill
     k ← ∞⍟(0⊸=) -≠ c ← ¯1↓≢𝕩
     q ← "'"""⊑˜0<r
-    𝕩 ↩ (1+q=⊢)⊸/⍟(1=r) Csub 𝕩
+    𝕩 ↩ (1+q=⊢)⊸/⍟(1=r) CSub 𝕩  # Escape quotes only in strings (rank 1)
     (r Enframe 1 PadH PadV)⍟(1≠r) ≍ (q⌾⊑c⥊(¯1⊑1∾c)↑'·') ∾⎉k 𝕩 ∾⎉k c-⊸↑q
   }
 
