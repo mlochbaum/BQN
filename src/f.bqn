@@ -72,7 +72,8 @@
 
   # Escape quotes in strings (rank 1) and substitute control chars
   # with control pictures for other ranks.
-  CSub ← { 𝕩 + (𝕩(=×'␡'-⊢)@+127) + ('␀'-@)×𝕩<@+32 }
+  Ctrl ← (@+32)⊸> ⋄ del ← @+127
+  CSub ← ⊢ + (('␡'-del)×del⊸=) + ('␀'-@)×Ctrl
 
   FmtCharArr ← {
     r ← =𝕩 ⋄ 𝕩 ↩ ><¨0↓𝕩  # Ensure rank>0 and ' ' for fill
@@ -85,8 +86,7 @@
   FmtArr ← (0<≠)◶⟨2,∧´2=Type¨⟩∘⥊∘⊢◶FmtNonEmpty‿FmtCharArr‿FmtEmpty
 
   # Format data type
-  _reprChar ← { @⊸≠◶⟨"@", "'"(∾∾⊣)𝔽⟩ }
-  FmtDat ← (2⌊Type∘⊢)◶⟨FmtArr, ≍ FN∘⊢, ≍ CSub _reprChar⟩
+  FmtDat ← (2⌊Type∘⊢)◶⟨FmtArr, ≍ FN∘⊢, ≍ @⊸≠◶⟨"@","'"(∾∾⊣)CSub⟩⟩
 
   # Word-forming characters need to be separated by spaces
   IsWordChar ← ∊⟜(∧"¯π∞_") ∨ (⥊∧"0AaÀàØø"+0≍˘10∾2/26‿23‿7)⊸(2|⍋)
@@ -129,8 +129,9 @@
     "⟨"∾"⟩"«·∾(","∾RR)¨
   ⟩⟩
   ReprArr ← (2⌊=)◶⟨Paren"<"∾RR∘⊑,ReprList,Paren≢∾⟜"⥊"⊸∾○ReprList⥊⟩
+  ReprChar ← (Ctrl ∨ del⊸=)◶⟨"'"(∾∾⊣)⊢, @⊸<◶"@"‿{Paren "@+"∾FN𝕩-@}⟩
   ReprOp ← 1⊑ RR _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
-  Repr ← Type (3⌊⊣)◶⟨ReprArr⊢, FN⊢, ⊢_reprChar, ReprOp⟩ ⊢
+  Repr ← Type (3⌊⊣)◶⟨ReprArr⊢, FN⊢, ReprChar, ReprOp⟩ ⊢
 
   # Convert Fmt from matrix to string
   ⟨¯1↓·⥊ ∾⟜(@+10)˘∘FmtW, Repr⟩
