@@ -90,26 +90,24 @@
   # Word-forming characters need to be separated by spaces
   IsWordChar ← ∊⟜(∧"¯π∞_") ∨ (⥊∧"0AaÀàØø"+0≍˘10∾2/26‿23‿7)⊸(2|⍋)
 
-  # Format part of a compound operation; return precedence‿string
-  Paren ← "("∾∾⟜")"
+  # Format non-data, returning precedence‿string
+  Paren ← {("("∾∾⟜")")⍟(𝕨≤⊑𝕩) 1⊑𝕩}
   _dispOp_ ← {
-    FmtComp ← Type (3≤⊣)◶⟨𝔽⊢, 𝕊⟩ ⊢
-    k ← ⊑ d ← Decomp 𝕩
+    Sub ← (3≤Type)◶𝔽‿𝕊
+    Compound ← {
+      f ← (3>·Type ⊢´∘𝕩)⍟⊢ t ← 2≤𝕨
+      c ← ((2⌊𝕨) + (↕=t×f+-⟜1) ≠𝕩) Paren⟜Sub¨ 𝕩
+      s ← 0 ∾ ∧˝IsWordChar ¯1‿0⊑¨(≠¬2˙)⊸↕c
+      ∾⟜"{𝔽}"⍟f ∾ s ↑⟜" "⊸∾¨⍟(∨´⊣) c
+    }
+    k ← ⊑ d ← Decomp 𝕩 ⋄ 𝔾⍟(1=|k) 𝕩
     p ← k ⊑ "00321111"-'0'
-    JW ← ∾ (∧˝∘IsWordChar (⊢´¨¯1⊸↓)≍(⊣´¨1⊸↓)) 0⊸∾⊸(↑⟜" "⊸∾¨)⍟(∨´⊣) ⊢
-    f ← (3>·Type ¯1⊑d˙)⍟⊢ 2≤p
-    FromComp ← JW (⌽⍟(p>1)·-f<0=↕∘≠) (+⟜⊑Paren∘⊢⍟((2⌊p)≤⊣)1⊸⊑)⟜FmtComp¨ ⊢
-    s ← ∾⟜"{𝔽}"⍟f (2⌊|k)◶⟨⥊∘FF𝕩˙,𝕨𝔾⊢,FromComp⟩ 1↓d
-    p‿s
+    ⟨p, (2≤k)◶⟨⥊FF, p Compound 1↓d˙⟩ 𝕩⟩
   }
-  arr ← "*array*"
-  FmtOp ← ≍1⊑ (0⋈·(1=≠)◶⟨arr,⊏⟩∞‿∞⊸FmtDat) _dispOp_ (=⟜2◶⟨FF⊑∘⊢,arr⟩)
+  FmtOp ← ≍1⊑ (0⋈·(1=≠)◶⟨"*array*",⊏⟩∞‿∞⊸FmtDat) _dispOp_ ⊢
 
   # Format any value to character matrix
-  Fmt ← {
-    t ← Type𝕩
-    𝕨 (3≤t)◶⟨FmtDat,t⊸FmtOp⟩ 𝕩
-  }
+  Fmt ← (3≤Type∘⊢)◶FmtDat‿FmtOp
   Trunc ← {
     c ← 𝕨<s←≢ f ← 𝕩
     𝕨 {l←c-˜𝕨⌊s ⋄ ls←⋈⌜´l∾⟜(⥊⟜1)¨c ⋄ ∾ ls ⥊¨ (l↑f)⌾⊑ '…'¨ ls}⍟(∨´c) f
@@ -127,15 +125,15 @@
   _strand ← {1↓·∾("‿"∾𝔽)¨} ⋄ Nats ← FN _strand
   ReprList ← (0<≠)◶⟨0‿"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
     ∧´∘CD◶⟨0⋈'"'⊸(⊣∾((1+=)/⊢)∾⊣), 2⋈"@+"∾·Nats-⟜@⟩
-    0⋈(1<≠)◶⟨Brak, {Paren⍟(0<𝕨)𝕩}´∘RP _strand⟩
+    0⋈(1<≠)◶⟨Brak, (1 Paren RP)_strand⟩
     0⋈Brak
   ⟩⟩
   ReprArr ← (2⌊=)◶⟨2⋈"<"∾RR∘⊑, ReprList, 2⋈Nats∘≢∾⟜"⥊"⊸∾1⊑ReprList∘⥊⟩
   ReprNum ← =˜◶⟨2‿"0÷0", 0⋈FN⟩
   ReprCtrl ← @⊸<◶⟨0‿"@", 2⋈"@+"∾·FN-⟜@⟩
   ReprChar ← CD◶⟨0⋈"'"(∾∾⊣)⊢, ReprCtrl⟩
-  ReprOp ← RP _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
-  RPrec ← Type (3⌊⊣)◶⟨ReprArr⊢, ReprNum⊢, ReprChar⊢, ReprOp⟩ ⊢
+  ReprOp ← RP _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=Type)
+  RPrec ← (3⌊Type)◶ReprArr‿ReprNum‿ReprChar‿ReprOp
   Repr ← 1 ⊑ RPrec∘⊢
 
   # Convert Fmt from matrix to string
