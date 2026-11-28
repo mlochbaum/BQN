@@ -93,7 +93,7 @@
   # Format part of a compound operation; return precedence‿string
   Paren ← "("∾∾⟜")"
   _dispOp_ ← {
-    FmtComp ← Type (3≤⊣)◶⟨0⋈·𝔽⊢, 𝕊⟩ ⊢
+    FmtComp ← Type (3≤⊣)◶⟨𝔽⊢, 𝕊⟩ ⊢
     k ← ⊑ d ← Decomp 𝕩
     p ← k ⊑ "00321111"-'0'
     JW ← ∾ (∧˝∘IsWordChar (⊢´¨¯1⊸↓)≍(⊣´¨1⊸↓)) 0⊸∾⊸(↑⟜" "⊸∾¨)⍟(∨´⊣) ⊢
@@ -103,7 +103,7 @@
     p‿s
   }
   arr ← "*array*"
-  FmtOp ← ≍1⊑ (1=≠)◶⟨arr,⊏⟩∘(∞‿∞⊸FmtDat) _dispOp_ (=⟜2◶⟨FF⊑∘⊢,arr⟩)
+  FmtOp ← ≍1⊑ (0⋈·(1=≠)◶⟨arr,⊏⟩∞‿∞⊸FmtDat) _dispOp_ (=⟜2◶⟨FF⊑∘⊢,arr⟩)
 
   # Format any value to character matrix
   Fmt ← {
@@ -121,16 +121,18 @@
   }
 
   # Represent as string
-  RR ← {Repr𝕩}
+  RP ← {RPrec𝕩} ⋄ RR ← {Repr𝕩}
   ReprList ← (0<≠)◶⟨"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
     '"' (⊣∾((1+=)/⊢)∾⊣) ⊢
-    (1<≠)◶⟨"⟨"∾"⟩"«∾,1↓∾⟩("‿"∾RR)¨
+    (1<≠)◶⟨"⟨"∾"⟩"«∾,1↓∾⟩("‿"∾{Paren⍟(0<𝕨)𝕩}´∘RP)¨
     "⟨"∾"⟩"«·∾(","∾RR)¨
   ⟩⟩
-  ReprArr ← (2⌊=)◶⟨Paren"<"∾RR∘⊑,ReprList,Paren≢∾⟜"⥊"⊸∾○ReprList⥊⟩
-  ReprChar ← (Ctrl ∨ del⊸=)◶⟨"'"(∾∾⊣)⊢, @⊸<◶"@"‿{Paren "@+"∾FN𝕩-@}⟩
-  ReprOp ← 1⊑ RR _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
-  Repr ← Type (3⌊⊣)◶⟨ReprArr⊢, FN⊢, ReprChar, ReprOp⟩ ⊢
+  ReprArr ← (2⌊=)◶⟨2⋈"<"∾RR∘⊑, 0⋈ReprList, 2⋈≢∾⟜"⥊"⊸∾○ReprList⥊⟩
+  ReprCtrl ← @⊸<◶⟨0‿"@", 2⋈"@+"∾·FN-⟜@⟩
+  ReprChar ← (Ctrl ∨ del⊸=)◶⟨0⋈"'"(∾∾⊣)⊢, ReprCtrl⟩
+  ReprOp ← RP _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
+  RPrec ← Type (3⌊⊣)◶⟨ReprArr⊢, 0⋈·FN⊢, ReprChar⊢, ReprOp⟩ ⊢
+  Repr ← 1 ⊑ RPrec∘⊢
 
   # Convert Fmt from matrix to string
   ⟨¯1↓·⥊ ∾⟜(@+10)˘∘FmtW, Repr⟩
