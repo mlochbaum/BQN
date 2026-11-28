@@ -122,16 +122,18 @@
 
   # Represent as string
   RP ← {RPrec𝕩} ⋄ RR ← {Repr𝕩}
+  Brak ← "⟨"∾"⟩"«·∾(","∾RR)¨
   ReprList ← (0<≠)◶⟨"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
     '"' (⊣∾((1+=)/⊢)∾⊣) ⊢
-    (1<≠)◶⟨"⟨"∾"⟩"«∾,1↓∾⟩("‿"∾{Paren⍟(0<𝕨)𝕩}´∘RP)¨
-    "⟨"∾"⟩"«·∾(","∾RR)¨
+    (1<≠)◶⟨Brak, 1↓·∾("‿"∾{Paren⍟(0<𝕨)𝕩}´∘RP)¨⟩
+    Brak
   ⟩⟩
   ReprArr ← (2⌊=)◶⟨2⋈"<"∾RR∘⊑, 0⋈ReprList, 2⋈≢∾⟜"⥊"⊸∾○ReprList⥊⟩
+  ReprNum ← =˜◶⟨2‿"0÷0", 0⋈FN⟩
   ReprCtrl ← @⊸<◶⟨0‿"@", 2⋈"@+"∾·FN-⟜@⟩
   ReprChar ← (Ctrl ∨ del⊸=)◶⟨0⋈"'"(∾∾⊣)⊢, ReprCtrl⟩
   ReprOp ← RP _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
-  RPrec ← Type (3⌊⊣)◶⟨ReprArr⊢, 0⋈·FN⊢, ReprChar⊢, ReprOp⟩ ⊢
+  RPrec ← Type (3⌊⊣)◶⟨ReprArr⊢, ReprNum⊢, ReprChar⊢, ReprOp⟩ ⊢
   Repr ← 1 ⊑ RPrec∘⊢
 
   # Convert Fmt from matrix to string
