@@ -69,7 +69,7 @@ A special case is an array of rank 2 where the second axis is empty. Here a row 
 
 ### Simple lists
 
-In two cases BQN might use a different format to display a list on one line. The first is for a string (that is, a list of just characters), which is displayed using the exact source code that would generate it. This is different from the array display, which doesn't escape quotes, and substitutes control characters to make sure things stay horizontal.
+In two cases BQN might use a different format to display a list on one line. The first is for a string (that is, a list of all characters), which mostly matches the source code system where double quotes have to be written twice and all other characters are unchanged. Older versions even output control characters (code points 0 to 31, and 127) directly, but as this caused various display problems they're now shown as [control pictures](https://en.wikipedia.org/wiki/Control_Pictures). Now the only character the general-case array display treats differently is the double quote, which it doesn't repeat as that would break alignment when there are multiple rows.
 
         "tab(	)+quote("")"
 

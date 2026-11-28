@@ -138,9 +138,9 @@
               ┘
 </pre>
 <h3 id="simple-lists"><a class="header" href="#simple-lists">Simple lists</a></h3>
-<p>In two cases BQN might use a different format to display a list on one line. The first is for a string (that is, a list of just characters), which is displayed using the exact source code that would generate it. This is different from the array display, which doesn't escape quotes, and substitutes control characters to make sure things stay horizontal.</p>
+<p>In two cases BQN might use a different format to display a list on one line. The first is for a string (that is, a list of all characters), which mostly matches the source code system where double quotes have to be written twice and all other characters are unchanged. Older versions even output control characters (code points 0 to 31, and 127) directly, but as this caused various display problems they're now shown as <a href="https://en.wikipedia.org/wiki/Control_Pictures">control pictures</a>. Now the only character the general-case array display treats differently is the double quote, which it doesn't repeat as that would break alignment when there are multiple rows.</p>
 <a class="replLink" title="Open in the REPL" target="_blank" href="https://mlochbaum.github.io/BQN/try.html#code=InRhYigJKStxdW90ZSgiIikiCgriiY0idGFiKAkpK3F1b3RlKCIiKSI=">↗️</a><pre>    <span class='String'>&quot;tab(	)+quote(&quot;&quot;)&quot;</span>
-"tab(	)+quote("")"
+"tab(␉)+quote("")"
 
     <span class='Function'>≍</span><span class='String'>&quot;tab(	)+quote(&quot;&quot;)&quot;</span>
 ┌─                 
