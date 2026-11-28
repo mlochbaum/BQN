@@ -122,16 +122,18 @@
 
   # Represent as string
   RP ← {RPrec𝕩} ⋄ RR ← {Repr𝕩}
+  CD ← Ctrl ∨ del⊸=
   Brak ← "⟨"∾"⟩"«·∾(","∾RR)¨
-  ReprList ← (0<≠)◶⟨"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
-    '"' (⊣∾((1+=)/⊢)∾⊣) ⊢
-    (1<≠)◶⟨Brak, 1↓·∾("‿"∾{Paren⍟(0<𝕨)𝕩}´∘RP)¨⟩
-    Brak
+  _strand ← {1↓·∾("‿"∾𝔽)¨} ⋄ Nats ← FN _strand
+  ReprList ← (0<≠)◶⟨0‿"⟨⟩",(⌈´(2‿1‿0»7⥊2)⊏˜Type⌜)◶⟨
+    ∧´∘CD◶⟨0⋈'"'⊸(⊣∾((1+=)/⊢)∾⊣), 2⋈"@+"∾·Nats-⟜@⟩
+    0⋈(1<≠)◶⟨Brak, {Paren⍟(0<𝕨)𝕩}´∘RP _strand⟩
+    0⋈Brak
   ⟩⟩
-  ReprArr ← (2⌊=)◶⟨2⋈"<"∾RR∘⊑, 0⋈ReprList, 2⋈≢∾⟜"⥊"⊸∾○ReprList⥊⟩
+  ReprArr ← (2⌊=)◶⟨2⋈"<"∾RR∘⊑, ReprList, 2⋈Nats∘≢∾⟜"⥊"⊸∾1⊑ReprList∘⥊⟩
   ReprNum ← =˜◶⟨2‿"0÷0", 0⋈FN⟩
   ReprCtrl ← @⊸<◶⟨0‿"@", 2⋈"@+"∾·FN-⟜@⟩
-  ReprChar ← (Ctrl ∨ del⊸=)◶⟨0⋈"'"(∾∾⊣)⊢, ReprCtrl⟩
+  ReprChar ← CD◶⟨0⋈"'"(∾∾⊣)⊢, ReprCtrl⟩
   ReprOp ← RP _dispOp_ (!"Can't represent "∾"block"‿"namespace"⊑˜6=⊣)
   RPrec ← Type (3⌊⊣)◶⟨ReprArr⊢, ReprNum⊢, ReprChar⊢, ReprOp⟩ ⊢
   Repr ← 1 ⊑ RPrec∘⊢
