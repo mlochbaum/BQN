@@ -9,13 +9,84 @@ The following resources, where authors wrote about how they approached AoC, migh
 - [AoC 2017 by Tony Zorman](https://tony-zorman.com/posts/aoc-in-bqn.html) is very thorough!
 - [AoC 2021 by Razetime](https://razetime.github.io/blog/2022/01/09/aoc-bqn.html) ([RIP](https://aplwiki.com/wiki/Raghu_Ranganathan)) has brief notes on each day to accompany his solutions; Leah Neukirchen went through [day 6](https://leahneukirchen.org/blog/archive/2021/12/counting-lanternfish-with-bqn-and-linear-algebra.html) and [day 9](https://leahneukirchen.org/blog/archive/2021/12/surveying-lava-basins-with-bqn-and-fixpoints.html) that year in detail.
 
-If you're good with reading just the solutions there are many more options. Each year I've charted which days repositories have code for (mostly based on filename—I don't check for correctness). The final update was January 7th in 2024 and before, and December 24th in 2025.
+If you're good with reading just the solutions there are many more options. Each year I've charted which days repositories have code for (mostly based on filename—I don't check for correctness). The final update was January 7th in 2024 and before, and December 24th from 2025 on.
+
+## Year 2026
+
+[Advent of Code 2026](https://adventofcode.com/2026) had 86 solutions published by 10 programmers. I've switched the chart to be purely opt-in by the forum rather than searching for repositories this year, which drops anyone who just doesn't care about this page. Still a lot of people doing well on a harder year than usual!
+
+<!--GEN
+nam ← ⟨"Peter Salvi","0e4ef622","dzaima","Tony Zorman","Dimitri Lozeve","Jack Franklin","Madeline Vergani","Manolo Martínez","Caleb Quilley","TankorSmash"⟩
+sol ← ⟨1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11,1‿2‿3‿4‿5‿6‿7‿8‿11,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5,1‿2‿3‿4‿5,1‿2‿3‿8⟩
+link← ⟨"https://github.com/salvipeter/advent2026","https://github.com/0e4ef622/aoc/tree/master/2026","https://github.com/dzaima/aoc/tree/master/2026/BQN","https://codeberg.org/slotThe/advent/src/branch/master/aoc2026/bqn","https://github.com/dlozeve/advent-of-code/tree/main/2026","https://github.com/jhfranklin/aoc/tree/main/2026","https://github.com/RubenVerg/aoc2026","https://github.com/manolomartinez/advent_of_code/tree/main/2026","https://github.com/icendoan/aoc/tree/main/26","https://github.com/tankorsmash/bqn_adventofcoded/tree/main/src/2026"⟩
+
+Ge ← "g"⊸At⊸Enc
+
+w ← (w0←128) +           (tw←24) × 0.4+m←12
+h ← (h0← 56) + (he←18) + (th←13) ×     n←≠nam
+wh ← w‿h
+out← 50‿10
+
+pa ← "class=Paren|stroke=currentColor|fill=none"
+rc ← At "class=code|stroke-width=1|rx=6"
+gt ← "stroke-width=1|font-size=10px|fill=currentColor"
+Path ← "path" Elt "d"⊸⋈⊘(⊣∾"d"⋈⊢)
+
+Ct ← (/¯∞⊸»<-⟜1)⊸(⊏⋈¨«˜⟜≠-⊣)¨ -⟜1
+Bp ← (0<≠¨)⊸/ (h0+th×0.25+↕n) (∾((w0+⊑∘⊢)∾⊣∾1⊑⊢)¨)¨ tw×Ct
+Bars ← (Path·∾("M h"⥊˜≠)∾¨FmtNum)¨ Bp
+
+((-out÷2)∾wh+out) SVG gt Ge ∾⥊¨ ⟨
+  <"rect" Elt rc∾(Pos 0‿0)∾"width"‿"height"≍˘FmtNum wh
+  pa Ge Path¨ <∘∾˘("M "⊸∾˘"VHH")∾¨FmtNum (w0‿0∾0≍˘⟨h0-6,h-he⟩)∾˘1‿2/⌽wh
+  "text-anchor=middle" Ge ⟨
+    ("text" Attr "font-size"‿"20px"∾Pos⟨w0+tw×m÷2,h0-32⟩) Enc "Day"
+    "font-size=11px" Ge ⍉((w0+tw×0.5+↕m)Pos∘⋈⌜⟨h0-10,h+12-he⟩) "text"⊸Attr⊸Enc¨ FmtNum 1+↕m
+  ⟩
+  link ("a"Attr"xlink:href"⊸⋈)⊸Enc¨ (10 ("fill"‿"currentColor"∾Pos∘⋈)¨h0+th×0.5+↕n) "text"⊸Attr⊸Enc¨ nam
+  "stroke-width=6|class=green|opacity=0.9" Ge Bars sol
+⟩
+-->
+
+The number of BQN solutions for each day is plotted below, along with totals from AoC's [stats page](https://adventofcode.com/2026/stats). The BQN solutions are scaled to be visible here: there are 6674 times more valid AoC submissions than published BQN solutions overall.
+
+<!--GEN
+aoc ← 133536‿104967‿77969‿50025‿45971‿37753‿33066‿29401‿19445‿16291‿17982‿7535
+bqn ← 10‿10‿10‿9‿9‿7‿7‿8‿4‿4‿5‿3
+
+width ← 256
+pad   ← 45‿45
+pad1  ← 80‿10+pad
+
+pc ← At "class=red|r=4"
+gr ← "stroke-width=1.6|font-size=14px|text-anchor=end|fill=currentColor"
+
+col ← "class"⊸⋈¨"red"‿"green"
+lab ← "Solutions in:"‿"Anything"‿"BQN"
+win ← ⌈´¨ pts ← <∘∾˘ xy ← ⍉> ((↕≠)⋈÷⟜(+´))¨ aoc‿bqn
+ar  ← ÷2
+dim ← width (⊣≍×) ar
+Scale ← ¬⌾(1⊸⊑) ÷⟜win
+line ← (/≠¨⊏xy) ⊔ FmtNum ⍉> dim×Scale pts
+((-pad1÷2)∾dim+pad1) SVG gr Ge ∾⥊¨ ⟨
+  <"rect" Elt rc∾(Pos-pad÷2)∾"width"‿"height"≍˘FmtNum dim+pad
+  ((col∾¨⊢)⌾(1⊸↓)(Pos(⊑dim)⊸⋈)¨18×0.5+↕3) "text"⊸Attr⊸Enc¨ lab
+  "text-anchor=middle|opacity=0.8" Ge "text"⊸Attr⊸Enc˜´¨ ⟨
+    ⟨"day", "dy"‿"1em"∾Pos dim×0.5‿1⟩
+    ⟨"count", "transform"‿"rotate(-90)"∾"dy"‿"-0.35em"∾Pos ⌽dim×0‿¯0.5⟩
+  ⟩
+  <pa At⊸Path ∾("M VH")∾¨FmtNum dim(×∾⌽∘⊣)1‿0×Scale 0
+  col ≍⟜"style"‿"fill:none"⊸Path⟜('M'⌾⊑∘∾·⥊ "L "∾¨⎉1⊢)¨ line
+⟩
+-->
+
 
 ## Year 2025
 
 [Advent of Code 2025](https://adventofcode.com/2025) had 143 solutions published by 21 programmers. Something of a subdued year as we switch to a shorter run and no global leaderboard, but both returning and new BQN programmers put up a good fight.
 
 <!--GEN
+{
 nam ← ⟨"Ramón Panadés","dzaima","Tony Zorman","Jack Franklin","Daniikk1012","GamingKing2436","Madeline Vergani","Manolo Martínez","Alonzo","Fergus Baker","Caleb Quilley","Jules Wiriath","dlozeve","João R. Manica","Rampoina","Conor Hoekstra","Brian E","Tankor Smash","Michael Percival","Asher Harvey-Smith","Erik Karlén"⟩
 sol ← ⟨1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿10‿12,1‿2‿3‿4‿5‿6‿7‿8‿9,1‿2‿3‿4‿5‿6‿7‿9,1‿2‿3‿4‿5‿6‿7‿9,1‿2‿3‿4‿5‿6‿7,1‿2‿3‿4‿5‿6‿7,1‿2‿3‿4‿5‿6,1‿2‿3‿4‿5,3‿6‿12,1‿2‿6,1‿2,1‿2,⟨6⟩,⟨1⟩,⟨1⟩⟩
 als ← ⟨⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,⟨6⟩,⟨⟩,⟨⟩,⟨⟩,⟨⟩,1‿2‿3‿4‿5‿7,2‿3‿4‿5‿6‿7‿8,⟨⟩⟩
@@ -48,11 +119,13 @@ Bars ← (Path·∾("M h"⥊˜≠)∾¨FmtNum)¨ Bp
   "stroke-width=6|class=green|opacity=0.9" Ge Bars sol
   "stroke-width=6|class=red|opacity=0.2" Ge Bars als
 ⟩
+}
 -->
 
 The number of BQN solutions for each day is plotted below, along with totals from AoC's [stats page](https://adventofcode.com/2025/stats). The BQN solutions are scaled to be visible here: there are 6841 times more valid AoC submissions than published BQN solutions overall.
 
 <!--GEN
+{
 aoc ← 197055‿134716‿115679‿95299‿90430‿80908‿68567‿51500‿54158‿36135‿32833‿20968
 bqn ← 18‿17‿15‿14‿14‿16‿12‿7‿9‿7‿6‿8
 
@@ -80,6 +153,7 @@ line ← (/≠¨⊏xy) ⊔ FmtNum ⍉> dim×Scale pts
   <pa At⊸Path ∾("M VH")∾¨FmtNum dim(×∾⌽∘⊣)1‿0×Scale 0
   col ≍⟜"style"‿"fill:none"⊸Path⟜('M'⌾⊑∘∾·⥊ "L "∾¨⎉1⊢)¨ line
 ⟩
+}
 -->
 
 ## Year 2024
