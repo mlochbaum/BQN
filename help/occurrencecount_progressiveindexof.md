@@ -16,7 +16,7 @@ Number of times each major cell of `𝕩` has occurred before the current positi
 ## `𝕨 ⊒ 𝕩`: Progressive Index Of
 [→full documentation](../doc/search.md#progressive-index-of)
 
-Index of the first unused match of each major cell of `𝕩` in `𝕨`. If there are no more matches left, the length of `𝕨` is placed in that position.
+Index of the first unused match of each cell of `𝕩` in the major cells of `𝕨`. If there are no more matches left, the length of `𝕨` is placed in that position.
 
         "aaa" ⊒ "aaaaa"
 

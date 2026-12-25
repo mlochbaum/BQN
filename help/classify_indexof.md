@@ -18,7 +18,7 @@ Translate major cells of `𝕩` to unique ID numbers based on first occurrence.
 ## `𝕨 ⊐ 𝕩`: Index Of
 [→full documentation](../doc/search.md#index-of)
 
-First index of each major cell of `𝕩` in `𝕨`. Rank of `𝕩` must be at least cell rank of `𝕨`.
+First index of each cell of `𝕩` in the major cells of `𝕨`. Rank of `𝕩` must be at least cell rank of `𝕨`.
 
 If a cell is not found in `𝕨`, the length of `𝕨` (`≠𝕨`) is used for that position.
 
