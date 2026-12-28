@@ -9,16 +9,16 @@ The following resources, where authors wrote about how they approached AoC, migh
 - [AoC 2017 by Tony Zorman](https://tony-zorman.com/posts/aoc-in-bqn.html) is very thorough!
 - [AoC 2021 by Razetime](https://razetime.github.io/blog/2022/01/09/aoc-bqn.html) ([RIP](https://aplwiki.com/wiki/Raghu_Ranganathan)) has brief notes on each day to accompany his solutions; Leah Neukirchen went through [day 6](https://leahneukirchen.org/blog/archive/2021/12/counting-lanternfish-with-bqn-and-linear-algebra.html) and [day 9](https://leahneukirchen.org/blog/archive/2021/12/surveying-lava-basins-with-bqn-and-fixpoints.html) that year in detail.
 
-If you're good with reading just the solutions there are many more options. Each year I've charted which days repositories have code for (mostly based on filename—I don't check for correctness). The final update was January 7th in 2024 and before, and December 24th from 2025 on.
+If you're good with reading just the solutions there are many more options. Each year I've charted which days repositories have code for (mostly based on filename—I don't check for correctness). The final update was January 7th in 2024 and before, and around December 24th from 2025 on.
 
 ## Year 2026
 
-[Advent of Code 2026](https://adventofcode.com/2026) had 86 solutions published by 10 programmers. I've switched the chart to be purely opt-in by the forum rather than searching for repositories this year, which drops anyone who just doesn't care about this page. Still a lot of people doing well on a harder year than usual!
+[Advent of Code 2026](https://adventofcode.com/2026) had 93 solutions published by 11 programmers. I've switched the chart to be purely opt-in by the forum rather than searching for repositories this year, which drops anyone who just doesn't care about this page. Still a lot of people doing well on a harder year than usual!
 
 <!--GEN
-nam ← ⟨"Peter Salvi","0e4ef622","dzaima","Tony Zorman","Dimitri Lozeve","Jack Franklin","Madeline Vergani","Manolo Martínez","Caleb Quilley","TankorSmash"⟩
-sol ← ⟨1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11,1‿2‿3‿4‿5‿6‿7‿8‿11,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5,1‿2‿3‿4‿5,1‿2‿3‿8⟩
-link← ⟨"https://github.com/salvipeter/advent2026","https://github.com/0e4ef622/aoc/tree/master/2026","https://github.com/dzaima/aoc/tree/master/2026/BQN","https://codeberg.org/slotThe/advent/src/branch/master/aoc2026/bqn","https://github.com/dlozeve/advent-of-code/tree/main/2026","https://github.com/jhfranklin/aoc/tree/main/2026","https://github.com/RubenVerg/aoc2026","https://github.com/manolomartinez/advent_of_code/tree/main/2026","https://github.com/icendoan/aoc/tree/main/26","https://github.com/tankorsmash/bqn_adventofcoded/tree/main/src/2026"⟩
+nam ← ⟨"Peter Salvi","0e4ef622","dzaima","Tony Zorman","Dimitri Lozeve","Jack Franklin","Madeline Vergani","Harshith Vasireddy","Manolo Martínez","Caleb Quilley","TankorSmash"⟩
+sol ← ⟨1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11‿12,1‿2‿3‿4‿5‿6‿7‿8‿9‿10‿11,1‿2‿3‿4‿5‿6‿7‿8‿11,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5‿6‿7‿8,1‿2‿3‿4‿5‿8‿11,1‿2‿3‿4‿5,1‿2‿3‿4‿5,1‿2‿3‿8⟩
+link← ⟨"https://github.com/salvipeter/advent2026","https://github.com/0e4ef622/aoc/tree/master/2026","https://github.com/dzaima/aoc/tree/master/2026/BQN","https://codeberg.org/slotThe/advent/src/branch/master/aoc2026/bqn","https://github.com/dlozeve/advent-of-code/tree/main/2026","https://github.com/jhfranklin/aoc/tree/main/2026","https://github.com/RubenVerg/aoc2026","https://github.com/ode/aoc-2026","https://github.com/manolomartinez/advent_of_code/tree/main/2026","https://github.com/icendoan/aoc/tree/main/26","https://github.com/tankorsmash/bqn_adventofcoded/tree/main/src/2026"⟩
 
 Ge ← "g"⊸At⊸Enc
 
@@ -48,11 +48,11 @@ Bars ← (Path·∾("M h"⥊˜≠)∾¨FmtNum)¨ Bp
 ⟩
 -->
 
-The number of BQN solutions for each day is plotted below, along with totals from AoC's [stats page](https://adventofcode.com/2026/stats). The BQN solutions are scaled to be visible here: there are 6674 times more valid AoC submissions than published BQN solutions overall.
+The number of BQN solutions for each day is plotted below, along with totals from AoC's [stats page](https://adventofcode.com/2026/stats). The BQN solutions are scaled to be visible here: there are 6261 times more valid AoC submissions than published BQN solutions overall.
 
 <!--GEN
-aoc ← 133536‿104967‿77969‿50025‿45971‿37753‿33066‿29401‿19445‿16291‿17982‿7535
-bqn ← 10‿10‿10‿9‿9‿7‿7‿8‿4‿4‿5‿3
+aoc ← 134778‿106126‿78926‿50764‿46725‿38446‿33719‿29974‿19906‿16711‿18405‿7824
+bqn ← 11‿11‿11‿10‿10‿7‿7‿9‿4‿4‿6‿3
 
 width ← 256
 pad   ← 45‿45
